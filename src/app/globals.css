@@ -1,0 +1,579 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * KAILAYA design tokens — v2 "boutique density"
+ * Warm white page, forest & gold accents, a refined serif for headings and a sturdy sans for
+ * everything a shopper reads. Square corners, hairlines, no shadows.
+ * ------------------------------------------------------------------ */
+
+/* `static` = always emit these as CSS variables, even when no utility class uses them
+   (hand-written rules below read them with var()). */
+@theme static {
+  /* Forest — the brand field. Used for immersive bands, footer, buttons. */
+  --color-forest-950: #07150e;
+  --color-forest-900: #0e2a1f;
+  --color-forest-800: #153527;
+  --color-forest-700: #1e4635;
+  --color-forest-600: #2d5a46;
+  --color-forest-500: #46745f;
+
+  /* Gold — an accent, never a fill for large areas. */
+  --color-gold-200: #ead9b1;
+  --color-gold-300: #dcc48f;
+  --color-gold-400: #c8a56a;
+  --color-gold-500: #ad8a4e;
+  --color-gold-600: #8c6c38;
+  --color-gold-700: #6f5429;
+
+  /* Paper. bone = the page (a warm near-white); paper = raised surfaces (drawers, overlays);
+     sand = image backdrops and quiet panels; clay = deeper neutral / disabled. */
+  --color-paper: #fffefb;
+  --color-bone: #fbf8f3;
+  --color-sand: #f1ebe1;
+  --color-clay: #ddd5c7;
+  --color-stone: #b9b0a0;
+
+  /* Ink — green-black text. */
+  --color-ink: #16211b;
+  --color-ink-soft: #4a554e;
+  --color-ink-mute: #747d76;
+
+  --color-line: rgb(22 33 27 / 0.14);
+  --color-line-strong: rgb(22 33 27 / 0.3);
+  --color-line-light: rgb(245 241 232 / 0.18);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-inout-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+  --breakpoint-3xl: 110rem;
+
+  --animate-fade-in: fade-in 0.6s var(--ease-soft) both;
+  --animate-rise-in: rise-in 0.9s var(--ease-soft) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Font families come from next/font (src/app/fonts.ts), which defines --font-display and
+   --font-sans on <html> with their full fallback stacks. `inline` makes the font-display /
+   font-sans utilities point at those variables without redefining them. */
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --header-h: 4rem;
+  --announce-h: 2.25rem;
+  /* viewport-fit=cover (root layout): on a phone held sideways the gutter clears the notch. */
+  --shell-pad: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    --em-scale: 1.12;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-forest-900);
+    color: var(--color-gold-200);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    --em-scale: 1;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Italic is always the display serif's true italic: the sans has no italic and lacks several
+     pinyin letters. --em-scale evens out the size when the surrounding text is the
+     sans (set to 1.12 by sans contexts, 1 by serif ones). */
+  em,
+  i,
+  cite,
+  dfn {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: calc(1em * var(--em-scale, 1));
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-forest-900);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-gold-300);
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  img {
+    /* Alt text, if an image fails, should not look like body copy. */
+    font-size: 0.75rem;
+    color: var(--color-ink-mute);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    --em-scale: 1;
+  }
+
+  .font-sans {
+    --em-scale: 1.12;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout
+ * ------------------------------------------------------------------ */
+
+/* Page gutter + max width. Use on every section's inner wrapper. */
+@utility shell {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* Narrower measure for editorial and policy text. */
+@utility shell-narrow {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* Vertical rhythm between major sections. */
+/* Boutique density: 48–72px between sections, 32–48px for the tighter variant. */
+@utility section-y {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+@utility section-y-sm {
+  padding-block: clamp(2rem, 3.5vw, 3rem);
+}
+
+/* ------------------------------------------------------------------ *
+ * Type
+ * ------------------------------------------------------------------ */
+
+@utility display-2xl {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 300;
+  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.008em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 400;
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.004em;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* Serif titles for editorial cards (collections, articles, symbols). */
+@utility title-serif {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 400;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* Product names wherever a product is listed: cards, bag lines, search rows. Sans, like every
+   boutique storefront — the serif is for headings, the sans is what a shopper reads. */
+@utility title-sans {
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* Short editorial passages in the serif: standfirsts, intros, captions of two or three sentences.
+   Long reading (articles, symbol entries, policy pages) uses prose-body instead. */
+@utility prose-serif {
+  font-family: var(--font-display);
+  --em-scale: 1;
+  font-weight: 300;
+  font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Long-form reading text: the sans at a generous size and measure. */
+@utility prose-body {
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* Small tracked capitals: labels, kickers, nav, buttons. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@utility eyebrow-sm {
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@utility body-lg {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+@utility body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+/* Tabular figures for prices and counts. */
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Components
+ * ------------------------------------------------------------------ */
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* Buttons. Compose: `btn btn-primary`, `btn btn-outline`, `btn btn-light`, `btn btn-outline-light`. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease-soft),
+    color 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft);
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background: var(--color-clay);
+    border-color: var(--color-clay);
+    color: var(--color-ink-mute);
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-sm {
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+}
+
+@utility btn-block {
+  width: 100%;
+}
+
+@utility btn-primary {
+  background: var(--color-forest-900);
+  border-color: var(--color-forest-900);
+  color: var(--color-bone);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--color-forest-700);
+    border-color: var(--color-forest-700);
+  }
+}
+
+@utility btn-outline {
+  background: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+}
+
+/* On forest backgrounds. */
+@utility btn-light {
+  background: var(--color-bone);
+  border-color: var(--color-bone);
+  color: var(--color-forest-900);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--color-gold-200);
+    border-color: var(--color-gold-200);
+  }
+}
+
+@utility btn-outline-light {
+  background: transparent;
+  border-color: rgb(245 241 232 / 0.55);
+  color: var(--color-bone);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--color-bone);
+    border-color: var(--color-bone);
+    color: var(--color-forest-900);
+  }
+}
+
+/* Text link with a drawn underline. Add <IconArrowRight /> after the label (never an arrow character). */
+@utility link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 0.5s var(--ease-soft);
+
+  /* The label is ~22px tall; this invisible box gives it a 44px touch target without moving
+     the underline or the layout around it. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.6875rem -0.25rem;
+  }
+
+  &:hover {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+}
+
+/* Inline text link inside running copy. */
+@utility link-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-line-strong);
+  transition: text-decoration-color 0.3s var(--ease-soft);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Underline that draws in from the left on hover (navigation). */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s var(--ease-soft);
+
+  &:hover,
+  &[aria-current="page"],
+  &[data-active="true"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Form field: a single ruled line, no box. */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  --em-scale: 1.12;
+  font-size: 0.9375rem;
+  color: inherit;
+  transition: border-color 0.3s var(--ease-soft);
+
+  &::placeholder {
+    color: var(--color-ink-mute);
+    opacity: 1;
+  }
+
+  &:focus {
+    outline: none;
+    border-bottom-color: currentColor;
+  }
+}
+
+/* Hide scrollbars on horizontal rails without disabling scroll. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion
+ * ------------------------------------------------------------------ */
+
+/* Reveal on scroll — toggled by <Reveal>. Visible by default without JS. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s var(--ease-soft),
+    transform 0.7s var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

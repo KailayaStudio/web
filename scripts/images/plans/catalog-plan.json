@@ -1,0 +1,995 @@
+[
+  {
+    "slug": "jade-taiji-bracelet",
+    "sku": "KLY-TAO-01",
+    "name": "Jade Taiji Bracelet",
+    "native": {
+      "romanized": "tàijí",
+      "gloss": "the supreme ultimate"
+    },
+    "subtitle": "Nephrite jade & gold vermeil",
+    "collection": "tao",
+    "category": "bracelets",
+    "intentions": [
+      "balance-harmony",
+      "inner-peace"
+    ],
+    "tier": "signature",
+    "price": 98,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "bracelet",
+    "symbols": [
+      "taiji",
+      "jade"
+    ],
+    "look": "A beaded bracelet of 8mm polished deep-green nephrite jade beads on elastic, with ONE small round polished gold yin-yang (taiji) charm bead as the centrepiece. No other charms.",
+    "scene": "Worn on a woman's wrist, ivory linen sleeve pushed back, hand resting on dark aged wood."
+  },
+  {
+    "slug": "taiji-inlay-pendant",
+    "sku": "KLY-TAO-02",
+    "name": "Taiji Inlay Pendant",
+    "native": {
+      "romanized": "yīnyáng",
+      "gloss": "shadow and light"
+    },
+    "subtitle": "Onyx, mother-of-pearl & gold vermeil",
+    "collection": "tao",
+    "category": "necklaces",
+    "intentions": [
+      "balance-harmony",
+      "inner-peace"
+    ],
+    "tier": "premium",
+    "price": 128,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "chain",
+    "symbols": [
+      "taiji"
+    ],
+    "look": "A 16mm round yin-yang pendant: one half polished black onyx, the other half white mother-of-pearl with soft iridescence, inlaid flush and divided by a fine gold S-curve, set in a slim polished gold bezel, each half carrying one tiny inset dot of the opposite material. Hung from a small gold bail on a fine gold cable chain.",
+    "scene": "Resting against the collarbone of a woman in an open-collared ivory silk shirt, cropped from chin to chest, no eyes visible."
+  },
+  {
+    "slug": "bagua-signet-ring",
+    "sku": "KLY-TAO-03",
+    "name": "Bagua Signet Ring",
+    "native": {
+      "romanized": "bāguà",
+      "gloss": "the eight trigrams"
+    },
+    "subtitle": "Engraved gold vermeil",
+    "collection": "tao",
+    "category": "rings",
+    "intentions": [
+      "balance-harmony",
+      "protection",
+      "strength-courage"
+    ],
+    "tier": "premium",
+    "price": 148,
+    "badges": [],
+    "featured": false,
+    "options": "ring",
+    "symbols": [
+      "bagua",
+      "taiji"
+    ],
+    "look": "A round-faced signet ring in warm gold. The flat brushed face is engraved with a small yin-yang at the centre ringed by the eight trigrams — eight groups of three short stacked lines, some solid and some broken — and nothing else (no letters or characters). Polished, softly tapered band.",
+    "scene": "On the index finger of a relaxed hand holding a small celadon tea cup, dark wooden table, soft side light."
+  },
+  {
+    "slug": "wuxing-bracelet",
+    "sku": "KLY-TAO-04",
+    "name": "Wu Xing Bracelet",
+    "native": {
+      "romanized": "wǔxíng",
+      "gloss": "the five phases"
+    },
+    "subtitle": "Five stones for the five elements",
+    "collection": "tao",
+    "category": "bracelets",
+    "intentions": [
+      "balance-harmony",
+      "new-beginnings"
+    ],
+    "tier": "signature",
+    "price": 78,
+    "badges": [],
+    "featured": false,
+    "options": "bracelet",
+    "symbols": [
+      "wuxing"
+    ],
+    "look": "A beaded bracelet of 6mm polished stone beads arranged in five equal colour groups in sequence: soft green aventurine (wood), deep red carnelian (fire), honey-yellow jade (earth), milky white jade (metal) and black obsidian (water). Muted, natural, sophisticated tones — not candy-bright. A tiny plain gold spacer bead between each group.",
+    "scene": "Worn on a wrist alongside a rolled ivory linen cuff, hand resting on an open cloth-bound book."
+  },
+  {
+    "slug": "bagua-incense-plate",
+    "sku": "KLY-TAO-05",
+    "name": "Bagua Incense Plate",
+    "native": {
+      "romanized": "xiāng",
+      "gloss": "incense"
+    },
+    "subtitle": "Solid brass, hand-finished",
+    "collection": "tao",
+    "category": "home-living",
+    "intentions": [
+      "inner-peace",
+      "balance-harmony"
+    ],
+    "tier": "signature",
+    "price": 64,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "bagua"
+    ],
+    "look": "A round solid-brass incense plate about 11cm across with an aged satin finish. Its surface is engraved with the eight trigrams (groups of three short solid or broken lines) arranged in a ring around a small raised central boss that holds a single thin stick of incense. No letters or characters.",
+    "scene": "On a dark wooden side table beside a ceramic cup, one incense stick burning with a thin vertical wisp of smoke, morning window light."
+  },
+  {
+    "slug": "balance-ritual-set",
+    "sku": "KLY-TAO-06",
+    "name": "The Balance Ritual Set",
+    "native": {
+      "romanized": "hé",
+      "gloss": "harmony"
+    },
+    "subtitle": "Jade Taiji Bracelet, Bagua Incense Plate & sandalwood incense",
+    "collection": "tao",
+    "category": "gift-sets",
+    "intentions": [
+      "balance-harmony",
+      "inner-peace"
+    ],
+    "tier": "premium",
+    "price": 168,
+    "badges": [],
+    "featured": false,
+    "options": "bracelet",
+    "symbols": [
+      "taiji",
+      "bagua"
+    ],
+    "includes": [
+      "Jade Taiji Bracelet",
+      "Bagua Incense Plate",
+      "Sandalwood incense, 20 sticks",
+      "Blessing card",
+      "Linen-wrapped gift box"
+    ],
+    "look": "A gift set laid out in an open rigid box covered in deep forest-green linen with an ivory interior: a green jade bead bracelet with one gold yin-yang bead, a round engraved brass incense plate, a slim paper-wrapped bundle of sandalwood incense sticks and a small ivory card. The box lid, leaning beside it, carries one small gold-foil emblem.",
+    "scene": "The closed forest-green linen box tied with an ivory cotton ribbon on a stone surface, the open set partly visible behind it, soft daylight."
+  },
+  {
+    "slug": "nine-eye-dzi-bracelet",
+    "sku": "KLY-HIM-01",
+    "name": "Nine-Eye Dzi Bracelet",
+    "native": {
+      "romanized": "jiǔyǎn tiānzhū",
+      "gloss": "the nine-eyed heaven bead"
+    },
+    "subtitle": "Etched agate, onyx & brass",
+    "collection": "himalayan",
+    "category": "bracelets",
+    "intentions": [
+      "protection",
+      "strength-courage",
+      "abundance"
+    ],
+    "tier": "premium",
+    "price": 138,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "bracelet",
+    "symbols": [
+      "dzi"
+    ],
+    "look": "A beaded bracelet centred on ONE elongated barrel-shaped dzi bead about 38mm long — dark brown-black agate with ivory-white etched circles ('eyes') and banding lines — flanked by small antiqued brass ring spacers and completed with 8mm matte black onyx beads.",
+    "scene": "Worn on a man's wrist below a dark wool sleeve, hand resting on rough dark slate, low moody light."
+  },
+  {
+    "slug": "dorje-pendant",
+    "sku": "KLY-HIM-02",
+    "name": "Dorje Pendant",
+    "native": {
+      "romanized": "jīngāng chǔ",
+      "gloss": "the diamond sceptre"
+    },
+    "subtitle": "Oxidised sterling silver & brass",
+    "collection": "himalayan",
+    "category": "pendants-charms",
+    "intentions": [
+      "strength-courage",
+      "protection"
+    ],
+    "tier": "premium",
+    "price": 168,
+    "badges": [],
+    "featured": false,
+    "options": "chain-long",
+    "symbols": [
+      "dorje"
+    ],
+    "look": "A vertical vajra (dorje) pendant about 34mm tall in oxidised sterling silver: a central sphere flanked by lotus-petal collars, with five curved prongs closing to a point at each end. Warm brass accents on the central sphere and collars. Finely detailed, symmetrical. Hung from a silver bail on a dark oxidised silver chain.",
+    "scene": "Worn over a charcoal knit sweater, cropped on the chest, soft window light."
+  },
+  {
+    "slug": "endless-knot-ring",
+    "sku": "KLY-HIM-03",
+    "name": "Endless Knot Ring",
+    "native": {
+      "romanized": "jíxiáng jié",
+      "gloss": "the auspicious knot"
+    },
+    "subtitle": "Sterling silver",
+    "collection": "himalayan",
+    "category": "rings",
+    "intentions": [
+      "love-connection",
+      "balance-harmony"
+    ],
+    "tier": "signature",
+    "price": 98,
+    "badges": [],
+    "featured": false,
+    "options": "ring",
+    "symbols": [
+      "endless-knot"
+    ],
+    "look": "A sterling silver band ring about 6mm wide. Its top carries a raised endless knot — a symmetrical interlaced lattice of one continuous line woven over and under itself in a diamond shape — on a slightly darkened, oxidised ground. Polished edges.",
+    "scene": "On the ring finger of a hand resting on folded undyed wool, soft daylight."
+  },
+  {
+    "slug": "turquoise-gau-locket",
+    "sku": "KLY-HIM-04",
+    "name": "Turquoise Gau Locket",
+    "native": {
+      "romanized": "gāwū",
+      "gloss": "the amulet shrine"
+    },
+    "subtitle": "Turquoise, red agate & gold-plated silver filigree",
+    "collection": "himalayan",
+    "category": "pendants-charms",
+    "intentions": [
+      "protection",
+      "strength-courage"
+    ],
+    "tier": "artisan",
+    "price": 289,
+    "badges": [
+      "limited"
+    ],
+    "featured": false,
+    "options": "chain-long",
+    "symbols": [
+      "dzi",
+      "sacred-mountain"
+    ],
+    "look": "A Tibetan gau amulet locket about 36mm tall with an arched, shrine-like outline, in gold-plated silver covered with fine hand-applied filigree scrollwork. At its centre an oval turquoise cabochon with dark natural matrix, with three small round red agate cabochons around it. A small hinge on one side. Hung from a decorated bail on a gold chain.",
+    "scene": "Lying on a rough grey river stone beside a fold of maroon wool cloth, soft overcast light."
+  },
+  {
+    "slug": "himalayan-singing-bowl",
+    "sku": "KLY-HIM-05",
+    "name": "Himalayan Singing Bowl",
+    "native": {
+      "romanized": "sòngbō",
+      "gloss": "the singing bowl"
+    },
+    "subtitle": "Hand-hammered bronze, 12 cm",
+    "collection": "himalayan",
+    "category": "home-living",
+    "intentions": [
+      "inner-peace",
+      "new-beginnings"
+    ],
+    "tier": "premium",
+    "price": 148,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "singing-bowl"
+    ],
+    "look": "A hand-hammered bronze singing bowl about 12cm across: dark aged exterior, softly glowing golden hammered interior, plain with no script or engraving. It sits on a small ring cushion of forest-green silk, with a wooden mallet wrapped in tan suede resting beside it.",
+    "scene": "On a low wooden table near a window with misty mountains softly out of focus beyond, early light."
+  },
+  {
+    "slug": "lotus-jade-pendant",
+    "sku": "KLY-LOT-01",
+    "name": "Lotus Jade Pendant",
+    "native": {
+      "romanized": "lián",
+      "gloss": "the lotus"
+    },
+    "subtitle": "Nephrite jade & gold vermeil",
+    "collection": "sacred-lotus",
+    "category": "necklaces",
+    "intentions": [
+      "inner-peace",
+      "new-beginnings"
+    ],
+    "tier": "premium",
+    "price": 158,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "chain",
+    "symbols": [
+      "lotus",
+      "jade"
+    ],
+    "look": "A 20mm round pendant: a disc of dark spinach-green nephrite jade set in a slim polished gold frame, with a raised gold lotus blossom in low relief at its centre. Small gold bail, fine gold chain.",
+    "scene": "Worn at the collarbone over a black silk top, cropped from chin to chest, warm low light."
+  },
+  {
+    "slug": "bodhi-seed-bracelet",
+    "sku": "KLY-LOT-02",
+    "name": "Bodhi Seed Bracelet",
+    "native": {
+      "romanized": "pútí",
+      "gloss": "awakening"
+    },
+    "subtitle": "White bodhi seed, jade & gold vermeil",
+    "collection": "sacred-lotus",
+    "category": "bracelets",
+    "intentions": [
+      "inner-peace"
+    ],
+    "tier": "signature",
+    "price": 64,
+    "badges": [],
+    "featured": false,
+    "options": "bracelet",
+    "symbols": [
+      "bodhi",
+      "lotus"
+    ],
+    "look": "A beaded bracelet of 8mm ivory-white bodhi seed beads with a smooth matte surface and faint natural grain, one green jade accent bead, and one small gold lotus-bud charm hanging beside it.",
+    "scene": "Worn on a woman's wrist against a black velvet sleeve, fingers of the other hand lightly touching the beads."
+  },
+  {
+    "slug": "lotus-mandala-medallion",
+    "sku": "KLY-LOT-03",
+    "name": "Lotus Mandala Medallion",
+    "native": {
+      "romanized": "màntúluó",
+      "gloss": "the mandala"
+    },
+    "subtitle": "Engraved gold vermeil",
+    "collection": "sacred-lotus",
+    "category": "necklaces",
+    "intentions": [
+      "inner-peace",
+      "balance-harmony"
+    ],
+    "tier": "premium",
+    "price": 118,
+    "badges": [],
+    "featured": false,
+    "options": "chain",
+    "symbols": [
+      "lotus"
+    ],
+    "look": "A 22mm round gold medallion with a soft matte finish, finely engraved with concentric rings of lotus petals radiating from an open lotus blossom at the centre. No letters or characters anywhere. Polished rim, small bail, fine gold chain.",
+    "scene": "Worn over an ivory fine-knit top, cropped on the chest, soft daylight."
+  },
+  {
+    "slug": "lotus-bloom-ring",
+    "sku": "KLY-LOT-04",
+    "name": "Lotus Bloom Ring",
+    "native": {
+      "romanized": "liánhuá",
+      "gloss": "the lotus flower"
+    },
+    "subtitle": "Moonstone & gold vermeil",
+    "collection": "sacred-lotus",
+    "category": "rings",
+    "intentions": [
+      "new-beginnings",
+      "inner-peace"
+    ],
+    "tier": "signature",
+    "price": 88,
+    "badges": [
+      "new"
+    ],
+    "featured": false,
+    "options": "ring",
+    "symbols": [
+      "lotus"
+    ],
+    "look": "A slim polished gold band that opens at the top into a small sculpted lotus flower with two layers of pointed petals, holding one small round white moonstone cabochon with a soft blue sheen at its heart.",
+    "scene": "On the middle finger of a woman's hand resting on pale grey silk, soft diffused light."
+  },
+  {
+    "slug": "bodhi-108-mala",
+    "sku": "KLY-LOT-05",
+    "name": "108 Bodhi Mala",
+    "native": {
+      "romanized": "niànzhū",
+      "gloss": "beads of mindfulness"
+    },
+    "subtitle": "White bodhi seed, jade & silk tassel",
+    "collection": "sacred-lotus",
+    "category": "necklaces",
+    "intentions": [
+      "inner-peace",
+      "strength-courage"
+    ],
+    "tier": "premium",
+    "price": 128,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "bodhi"
+    ],
+    "look": "A full-length mala of 108 ivory-white 7mm bodhi seed beads, hand-knotted, with three green jade marker beads spaced along it, one larger green jade guru bead, and a deep forest-green silk tassel.",
+    "scene": "Coiled loosely in an open palm, tassel hanging between the fingers, dark background, soft warm light."
+  },
+  {
+    "slug": "lotus-incense-burner",
+    "sku": "KLY-LOT-06",
+    "name": "Lotus Incense Burner",
+    "native": {
+      "romanized": "liánzuò",
+      "gloss": "the lotus seat"
+    },
+    "subtitle": "Cast bronze, aged-gold finish",
+    "collection": "sacred-lotus",
+    "category": "home-living",
+    "intentions": [
+      "inner-peace"
+    ],
+    "tier": "signature",
+    "price": 62,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "lotus"
+    ],
+    "look": "A palm-sized bronze incense holder cast as an open lotus blossom resting on a round lotus-leaf dish about 9cm across, in a matte aged-gold finish. A single thin incense stick stands in the centre of the flower.",
+    "scene": "On a windowsill of pale stone, a single stick burning with a slow curl of smoke, a blurred green leaf beyond."
+  },
+  {
+    "slug": "stillness-ritual-set",
+    "sku": "KLY-LOT-07",
+    "name": "The Stillness Ritual Set",
+    "native": {
+      "romanized": "jìng",
+      "gloss": "stillness"
+    },
+    "subtitle": "Bodhi Seed Bracelet, Lotus Incense Burner & sandalwood incense",
+    "collection": "sacred-lotus",
+    "category": "gift-sets",
+    "intentions": [
+      "inner-peace"
+    ],
+    "tier": "premium",
+    "price": 118,
+    "badges": [],
+    "featured": false,
+    "options": "bracelet",
+    "symbols": [
+      "bodhi",
+      "lotus"
+    ],
+    "includes": [
+      "Bodhi Seed Bracelet",
+      "Lotus Incense Burner",
+      "Sandalwood incense, 20 sticks",
+      "Blessing card",
+      "Linen-wrapped gift box"
+    ],
+    "look": "A gift set laid out in an open rigid box covered in deep forest-green linen with an ivory interior: an ivory bodhi seed bead bracelet with a small gold lotus charm, a small aged-gold lotus-shaped incense holder, a slim paper-wrapped bundle of sandalwood incense sticks and a small ivory card. The lid, leaning beside it, carries one small gold-foil emblem.",
+    "scene": "The open box on an unmade bed of ivory linen in morning light, calm and domestic."
+  },
+  {
+    "slug": "pixiu-guardian-bracelet",
+    "sku": "KLY-FOR-01",
+    "name": "Pixiu Guardian Bracelet",
+    "native": {
+      "romanized": "píxiū",
+      "gloss": "the guardian of fortune"
+    },
+    "subtitle": "Black obsidian & gold vermeil",
+    "collection": "fortune",
+    "category": "bracelets",
+    "intentions": [
+      "abundance",
+      "protection"
+    ],
+    "tier": "signature",
+    "price": 98,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "bracelet",
+    "symbols": [
+      "pixiu"
+    ],
+    "look": "A beaded bracelet of 8mm polished black obsidian beads with ONE sculpted gold pixiu bead as the centrepiece — a compact, finely detailed mythical guardian creature, like a small winged lion with a single horn, crouching — flanked by one small plain gold spacer bead on each side.",
+    "scene": "Worn on a wrist emerging from a black cashmere sleeve, hand resting on a dark lacquered surface with a soft reflection."
+  },
+  {
+    "slug": "hulu-gourd-pendant",
+    "sku": "KLY-FOR-02",
+    "name": "Hulu Gourd Pendant",
+    "native": {
+      "romanized": "húlu",
+      "gloss": "the calabash gourd"
+    },
+    "subtitle": "White nephrite jade & gold vermeil",
+    "collection": "fortune",
+    "category": "necklaces",
+    "intentions": [
+      "abundance",
+      "protection"
+    ],
+    "tier": "premium",
+    "price": 138,
+    "badges": [],
+    "featured": true,
+    "options": "chain",
+    "symbols": [
+      "hulu",
+      "jade"
+    ],
+    "look": "A small calabash (double-gourd) pendant about 20mm tall carved from translucent milky-white nephrite jade, held in a slim gold frame that traces its outline, topped with a tiny gold leaf cap and one very small red agate bead at the stem. Fine gold chain.",
+    "scene": "Worn at the collarbone with a terracotta-coloured silk top, cropped from chin to chest, warm daylight."
+  },
+  {
+    "slug": "auspicious-cloud-necklace",
+    "sku": "KLY-FOR-03",
+    "name": "Auspicious Cloud Necklace",
+    "native": {
+      "romanized": "xiángyún",
+      "gloss": "auspicious clouds"
+    },
+    "subtitle": "Gold vermeil",
+    "collection": "fortune",
+    "category": "necklaces",
+    "intentions": [
+      "new-beginnings",
+      "abundance"
+    ],
+    "tier": "signature",
+    "price": 98,
+    "badges": [],
+    "featured": false,
+    "options": "chain",
+    "symbols": [
+      "xiangyun"
+    ],
+    "look": "An 18mm openwork pendant in polished gold shaped as a traditional Chinese auspicious cloud — a rounded ruyi-head outline with inward spiral curls. The fine gold chain attaches at both sides of the cloud so it sits flat and centred.",
+    "scene": "Worn at the base of the neck over a deep forest-green silk dress, cropped from chin to chest."
+  },
+  {
+    "slug": "five-emperor-coins-charm",
+    "sku": "KLY-FOR-04",
+    "name": "Five Emperor Coins Charm",
+    "native": {
+      "romanized": "wǔdì qián",
+      "gloss": "coins of the five emperors"
+    },
+    "subtitle": "Antiqued brass & hand-knotted red cord",
+    "collection": "fortune",
+    "category": "pendants-charms",
+    "intentions": [
+      "abundance",
+      "protection"
+    ],
+    "tier": "essential",
+    "price": 36,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "five-emperor-coins",
+      "red-thread"
+    ],
+    "look": "A hanging charm about 20cm long: five antiqued brass round coins with square central holes, tied one below another in a vertical row with hand-knotted cinnabar-red cord, a decorative Chinese knot at the top and a short red silk tassel at the bottom. The coin faces are worn and softly aged; any markings are faint and illegible.",
+    "scene": "Hanging from the brass handle of a dark green painted wooden door, daylight raking across."
+  },
+  {
+    "slug": "red-thread-bracelet",
+    "sku": "KLY-FOR-05",
+    "name": "Red Thread Bracelet",
+    "native": {
+      "romanized": "hóngshéng",
+      "gloss": "the red thread"
+    },
+    "subtitle": "Hand-braided cord & gold vermeil bead",
+    "collection": "fortune",
+    "category": "bracelets",
+    "intentions": [
+      "new-beginnings",
+      "protection"
+    ],
+    "tier": "essential",
+    "price": 34,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "red-thread"
+    ],
+    "look": "A fine hand-braided cinnabar-red cord bracelet with ONE plain round 6mm satin-finish gold bead at its centre and an adjustable sliding knot closure with two short knotted tails.",
+    "scene": "Worn on a bare wrist, hand holding the stem of a white camellia flower, soft daylight, pale background."
+  },
+  {
+    "slug": "brass-pixiu-guardian",
+    "sku": "KLY-FOR-06",
+    "name": "Brass Pixiu Guardian",
+    "native": {
+      "romanized": "zhènzhái",
+      "gloss": "keeper of the house"
+    },
+    "subtitle": "Solid brass desk figure, 9 cm",
+    "collection": "fortune",
+    "category": "home-living",
+    "intentions": [
+      "abundance",
+      "protection"
+    ],
+    "tier": "signature",
+    "price": 92,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "pixiu"
+    ],
+    "look": "A solid brass pixiu figure about 9cm long: a compact crouching mythical guardian like a winged lion with a single horn, modelled with simplified, modern, sculptural forms and a satin aged-brass finish.",
+    "scene": "On a dark walnut desk beside a closed linen notebook and a brass pen, facing a window, afternoon light."
+  },
+  {
+    "slug": "new-beginnings-set",
+    "sku": "KLY-FOR-07",
+    "name": "The New Beginnings Set",
+    "native": {
+      "romanized": "kāiyùn",
+      "gloss": "to open one's fortune"
+    },
+    "subtitle": "Red Thread Bracelet, Five Emperor Coins Charm & blessing card",
+    "collection": "fortune",
+    "category": "gift-sets",
+    "intentions": [
+      "new-beginnings",
+      "abundance"
+    ],
+    "tier": "signature",
+    "price": 68,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "red-thread",
+      "five-emperor-coins"
+    ],
+    "includes": [
+      "Red Thread Bracelet",
+      "Five Emperor Coins Charm",
+      "Blessing card",
+      "Linen-wrapped gift box"
+    ],
+    "look": "A gift set laid out in an open rigid box covered in deep forest-green linen with an ivory interior: a fine red braided cord bracelet with a single gold bead, a hanging charm of five antiqued brass square-holed coins on red knotted cord with a tassel, and a small ivory card. The lid, leaning beside it, carries one small gold-foil emblem.",
+    "scene": "The closed box held in two hands, being offered forward, ivory sleeves, soft daylight."
+  },
+  {
+    "slug": "obsidian-dome-ring",
+    "sku": "KLY-EAR-01",
+    "name": "Obsidian Dome Ring",
+    "native": {
+      "romanized": "hēiyàoshí",
+      "gloss": "obsidian"
+    },
+    "subtitle": "Black obsidian & gold vermeil",
+    "collection": "sacred-earth",
+    "category": "rings",
+    "intentions": [
+      "protection",
+      "strength-courage"
+    ],
+    "tier": "premium",
+    "price": 128,
+    "badges": [],
+    "featured": true,
+    "options": "ring",
+    "symbols": [
+      "crystal"
+    ],
+    "look": "A ring with a high-domed round black obsidian cabochon, glassy and deep, held by four soft rounded gold claws on a substantial, smoothly rounded polished gold band.",
+    "scene": "On the ring finger of a hand resting on raw golden silk, warm directional light."
+  },
+  {
+    "slug": "raw-amethyst-pendant",
+    "sku": "KLY-EAR-02",
+    "name": "Raw Amethyst Pendant",
+    "native": {
+      "romanized": "zǐjīng",
+      "gloss": "amethyst"
+    },
+    "subtitle": "Rough amethyst & gold vermeil",
+    "collection": "sacred-earth",
+    "category": "pendants-charms",
+    "intentions": [
+      "inner-peace",
+      "balance-harmony"
+    ],
+    "tier": "premium",
+    "price": 118,
+    "badges": [],
+    "featured": false,
+    "options": "chain",
+    "symbols": [
+      "crystal"
+    ],
+    "look": "A natural rough amethyst crystal fragment about 20mm tall, ranging from pale lilac to deep violet with visible crystal faces, its top and one edge wrapped in an organic, irregular gold rim. Small gold bail, fine gold chain.",
+    "scene": "Worn over a soft oatmeal cashmere sweater, cropped on the chest, gentle daylight."
+  },
+  {
+    "slug": "tigers-eye-bracelet",
+    "sku": "KLY-EAR-03",
+    "name": "Tiger's Eye Bracelet",
+    "native": {
+      "romanized": "hǔyǎnshí",
+      "gloss": "tiger's eye"
+    },
+    "subtitle": "Tiger's eye & gold vermeil",
+    "collection": "sacred-earth",
+    "category": "bracelets",
+    "intentions": [
+      "strength-courage",
+      "protection"
+    ],
+    "tier": "signature",
+    "price": 68,
+    "badges": [],
+    "featured": false,
+    "options": "bracelet",
+    "symbols": [
+      "crystal"
+    ],
+    "look": "A beaded bracelet of 8mm polished golden-brown tiger's eye beads with silky shifting bands of light, and ONE plain matte gold bead as a quiet accent.",
+    "scene": "Worn on a man's wrist beside a rolled dark olive shirt cuff, hand resting on a weathered leather bag."
+  },
+  {
+    "slug": "jade-pebble-necklace",
+    "sku": "KLY-EAR-04",
+    "name": "Jade Pebble Necklace",
+    "native": {
+      "romanized": "yù",
+      "gloss": "jade"
+    },
+    "subtitle": "Celadon nephrite jade & gold vermeil",
+    "collection": "sacred-earth",
+    "category": "necklaces",
+    "intentions": [
+      "balance-harmony",
+      "protection"
+    ],
+    "tier": "signature",
+    "price": 98,
+    "badges": [
+      "new"
+    ],
+    "featured": false,
+    "options": "chain",
+    "symbols": [
+      "jade"
+    ],
+    "look": "A smooth, softly irregular river-pebble of pale celadon-green nephrite jade about 14mm, with a gentle waxy lustre, suspended from a small plain gold bail on a fine gold chain.",
+    "scene": "Worn at the collarbone with a white cotton shirt open at the neck, cropped from chin to chest, bright soft daylight."
+  },
+  {
+    "slug": "himalayan-quartz-point",
+    "sku": "KLY-EAR-05",
+    "name": "Himalayan Quartz Point",
+    "native": {
+      "romanized": "bái shuǐjīng",
+      "gloss": "clear quartz"
+    },
+    "subtitle": "Natural clear quartz on walnut",
+    "collection": "sacred-earth",
+    "category": "home-living",
+    "intentions": [
+      "new-beginnings",
+      "inner-peace"
+    ],
+    "tier": "essential",
+    "price": 48,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "crystal",
+      "sacred-mountain"
+    ],
+    "look": "A natural clear quartz crystal point about 8cm tall — six-sided with a natural termination, with misty veils and small inclusions inside — standing upright on a small round base of dark walnut wood.",
+    "scene": "On a stack of two cloth-bound books on a shelf, backlit by a window so the crystal glows, soft green plant shadow."
+  },
+  {
+    "slug": "ping-an-kou-pendant",
+    "sku": "KLY-BON-01",
+    "name": "Ping An Kou Pendant",
+    "native": {
+      "romanized": "píng'ān kòu",
+      "gloss": "the clasp of peace"
+    },
+    "subtitle": "Jade & gold vermeil",
+    "collection": "sacred-bonds",
+    "category": "necklaces",
+    "intentions": [
+      "protection",
+      "love-connection"
+    ],
+    "tier": "signature",
+    "price": 88,
+    "badges": [
+      "signature"
+    ],
+    "featured": true,
+    "options": "chain",
+    "symbols": [
+      "ping-an-kou",
+      "jade"
+    ],
+    "look": "An 18mm smooth flat donut-shaped ring (a ping an kou, 'peace buckle') of translucent apple-green jade with a soft polish, hung through its centre hole from a small plain gold bail on a fine gold chain.",
+    "scene": "Worn at the collarbone with an ivory linen shirt, cropped from chin to chest, soft natural light."
+  },
+  {
+    "slug": "two-halves-pair-necklaces",
+    "sku": "KLY-BON-02",
+    "name": "Two Halves Pair Necklaces",
+    "native": {
+      "romanized": "chéngshuāng",
+      "gloss": "to become a pair"
+    },
+    "subtitle": "Set of two — onyx, mother-of-pearl & gold vermeil",
+    "collection": "sacred-bonds",
+    "category": "necklaces",
+    "intentions": [
+      "love-connection",
+      "balance-harmony"
+    ],
+    "tier": "premium",
+    "price": 118,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "taiji"
+    ],
+    "look": "A set of TWO pendants that fit together to form one yin-yang circle about 20mm across: one comma-shaped half in polished black onyx, the other in white mother-of-pearl, each rimmed in gold with a tiny dot of the opposite material, each on its own fine gold chain. Shown slightly apart so the two halves read clearly.",
+    "scene": "Two hands, each belonging to a different person, holding one half each and bringing them together, soft daylight, ivory and charcoal sleeves."
+  },
+  {
+    "slug": "red-thread-pair-bracelets",
+    "sku": "KLY-BON-03",
+    "name": "Red Thread Pair Bracelets",
+    "native": {
+      "romanized": "hóngxiàn",
+      "gloss": "the red thread of fate"
+    },
+    "subtitle": "Set of two — braided cord & jade",
+    "collection": "sacred-bonds",
+    "category": "bracelets",
+    "intentions": [
+      "love-connection",
+      "protection"
+    ],
+    "tier": "essential",
+    "price": 48,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "red-thread",
+      "ping-an-kou"
+    ],
+    "look": "A set of TWO matching fine braided cinnabar-red cord bracelets, each with one tiny 8mm green jade donut ring at its centre and an adjustable sliding knot closure.",
+    "scene": "Two wrists side by side, one slightly larger than the other, each wearing one of the bracelets, hands loosely linked, soft daylight."
+  },
+  {
+    "slug": "ping-an-pet-charm",
+    "sku": "KLY-BON-04",
+    "name": "Ping An Pet Charm",
+    "native": {
+      "romanized": "píng'ān",
+      "gloss": "peace and safety"
+    },
+    "subtitle": "Jade collar charm with gold-tone clasp",
+    "collection": "sacred-bonds",
+    "category": "pet-charms",
+    "intentions": [
+      "protection",
+      "love-connection"
+    ],
+    "tier": "essential",
+    "price": 38,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "ping-an-kou"
+    ],
+    "look": "A small pet collar charm: a 14mm smooth green jade donut ring hung from a short gold-tone link and a sturdy gold-tone swivel lobster clasp.",
+    "scene": "Clipped to the tan leather collar of a calm grey short-haired cat sitting on a linen cushion, close crop on the neck and chest, soft daylight."
+  },
+  {
+    "slug": "cloud-blessing-pet-tag",
+    "sku": "KLY-BON-05",
+    "name": "Cloud Blessing Pet Tag",
+    "native": {
+      "romanized": "zhùfú",
+      "gloss": "a blessing"
+    },
+    "subtitle": "Gold-plated steel collar tag",
+    "collection": "sacred-bonds",
+    "category": "pet-charms",
+    "intentions": [
+      "protection",
+      "love-connection"
+    ],
+    "tier": "essential",
+    "price": 32,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "xiangyun"
+    ],
+    "look": "A round 22mm gold-plated collar tag with a soft satin finish, embossed with a single traditional Chinese auspicious cloud motif (a ruyi-shaped cloud with spiral curls), with a small split ring at the top. No letters or characters.",
+    "scene": "Hanging from the dark green woven collar of a golden-brown dog, close crop on the neck and chest fur, warm outdoor light."
+  },
+  {
+    "slug": "companion-set",
+    "sku": "KLY-BON-06",
+    "name": "The Companion Set",
+    "native": {
+      "romanized": "xiāngbàn",
+      "gloss": "to keep each other company"
+    },
+    "subtitle": "Matching jade bracelet & pet collar charm",
+    "collection": "sacred-bonds",
+    "category": "pet-charms",
+    "intentions": [
+      "love-connection",
+      "protection"
+    ],
+    "tier": "signature",
+    "price": 78,
+    "badges": [],
+    "featured": false,
+    "options": "none",
+    "symbols": [
+      "ping-an-kou",
+      "red-thread"
+    ],
+    "includes": [
+      "Jade ping an kou cord bracelet (adjustable)",
+      "Matching Ping An Pet Charm",
+      "Blessing card",
+      "Linen-wrapped gift box"
+    ],
+    "look": "A matching pair shown together: a fine braided cinnabar-red cord bracelet with one small green jade donut ring at its centre, and a pet collar charm with a matching green jade donut ring on a gold-tone swivel clasp.",
+    "scene": "A person's hand wearing the cord bracelet resting on the back of a dog whose collar carries the matching jade charm, close crop, warm soft light."
+  }
+]
