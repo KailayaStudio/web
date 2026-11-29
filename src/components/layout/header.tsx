@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { CartButton } from "@/components/cart/cart-button";
 import { SearchButton } from "@/components/search/search-button";
 import { getCollections } from "@/lib/catalog";
@@ -11,14 +11,15 @@ import { MobileNav, type MobileNavGroup } from "./mobile-nav";
 import { getShopNav } from "./shop-nav";
 
 /**
- * The wordmark alone. The emblem was tried here in both lockups: its mountain and lotus
- * linework closes up below about 48px of height, and a header has no room for that — so the
- * full mark is kept for the footer, where it can be large.
+ * The full stacked logo: emblem above the wordmark, centred like a boutique store's masthead.
+ * The emblem's mountain and lotus linework closes up below about 48px of height, so the logo is
+ * 54px tall on phones (emblem ≈42px) and 72px from `lg` (emblem ≈56px); `--header-h` in
+ * globals.css (4.5rem / 6.25rem) leaves room for it. Every sticky offset reads that variable.
  */
 function HomeLink() {
   return (
-    <Link href="/" aria-label={`${site.name} — home`} className="flex h-11 items-center text-ink">
-      <Wordmark decorative className="h-[0.9375rem] w-auto min-[24rem]:h-[1.0625rem] xl:h-[1.1875rem]" />
+    <Link href="/" aria-label={`${site.name} — home`} className="flex items-center text-ink">
+      <Logo variant="stacked" decorative className="h-[3.375rem] w-auto lg:h-[4.5rem]" />
     </Link>
   );
 }
@@ -31,8 +32,7 @@ function HomeLink() {
  * the menu button and its drawer. (Five tracked labels and a centred logo need about 1250px;
  * at 1024 they would crowd the wordmark, so tablets in landscape get the drawer too.)
  *
- * The wordmark steps down a size below 384px so that it still sits dead centre on a 360px
- * phone, where the search and bag buttons leave less room than the menu button does.
+ * The stacked logo is narrow (≈72px wide on phones), so it sits dead centre even on a 360px phone.
  */
 export function Header() {
   const nav = getShopNav();
