@@ -1,25 +1,43 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
+import { Logo, Wordmark } from "@/components/brand/logo";
 import { CartButton } from "@/components/cart/cart-button";
 import { SearchButton } from "@/components/search/search-button";
 import { getCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { DesktopNav } from "./desktop-nav";
+import { HeaderScrollState } from "./header-scroll";
 import { CollectionsPanel, DrawerLinks, ShopPanel } from "./mega-panels";
 import { getMenuTiles } from "./menu-tiles";
 import { MobileNav, type MobileNavGroup } from "./mobile-nav";
 import { getShopNav } from "./shop-nav";
 
+const WORDMARK_SIZE = "h-[0.9375rem] w-auto min-[24rem]:h-[1.0625rem] xl:h-[1.1875rem]";
+
 /**
- * The full stacked logo: emblem above the wordmark, centred like a boutique store's masthead.
- * The emblem's mountain and lotus linework closes up below about 48px of height, so the logo is
- * 54px tall on phones (emblem ≈42px) and 72px from `lg` (emblem ≈56px); `--header-h` in
- * globals.css (4.5rem / 6.25rem) leaves room for it. Every sticky offset reads that variable.
+ * The header's home link has two logos in the same spot. At the top of the page: the full
+ * stacked logo, large (68px tall on phones, 96px from `lg` — the emblem's mountain and lotus
+ * linework needs at least ~48px to stay crisp). Once the page is scrolled: the wordmark alone,
+ * in the compact header. The swap is CSS (`.header-logo-*` in globals.css), driven by
+ * HeaderScrollState; both are decorative and the link carries the name.
  */
 function HomeLink() {
   return (
-    <Link href="/" aria-label={`${site.name} — home`} className="flex items-center text-ink">
-      <Logo variant="stacked" decorative className="h-[3.375rem] w-auto lg:h-[4.5rem]" />
+    <Link href="/" aria-label={`${site.name} — home`} className="grid place-items-center text-ink">
+      <Logo
+        variant="stacked"
+        decorative
+        className="header-logo-full col-start-1 row-start-1 h-[4.25rem] w-auto lg:h-[6rem]"
+      />
+      <Wordmark decorative className={`header-logo-compact col-start-1 row-start-1 ${WORDMARK_SIZE}`} />
+    </Link>
+  );
+}
+
+/** The wordmark on its own, for the menu drawer's compact top bar. */
+function CompactHomeLink() {
+  return (
+    <Link href="/" aria-label={`${site.name} — home`} className="flex h-11 items-center text-ink">
+      <Wordmark decorative className={WORDMARK_SIZE} />
     </Link>
   );
 }
@@ -63,11 +81,13 @@ export function Header() {
   ];
 
   return (
-    // Exactly `--header-h` tall, hairline included, so pages can offset sticky elements by the variable.
-    <header className="sticky top-0 z-40 h-(--header-h) border-b border-line bg-bone">
+    // Exactly `--header-h` tall, hairline included, so pages can offset sticky elements by the
+    // variable; `.site-header` animates it between the tall and the compact state.
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-bone">
+      <HeaderScrollState />
       <div className="shell grid h-full grid-cols-[1fr_auto_1fr] items-center gap-x-2 sm:gap-x-4">
         <div className="flex h-full items-center">
-          <MobileNav groups={drawerGroups} logo={<HomeLink />} className="xl:hidden" />
+          <MobileNav groups={drawerGroups} logo={<CompactHomeLink />} className="xl:hidden" />
           <DesktopNav
             className="hidden xl:block"
             shopPanel={<ShopPanel nav={nav} tiles={tiles.shop} />}

@@ -136,7 +136,7 @@ export function CartDrawer() {
             isOpen ? "translate-x-0" : "translate-x-full",
           )}
         >
-          <header className="flex h-(--header-h) shrink-0 items-center justify-between gap-6 border-b border-line pl-6 pr-3 sm:pl-8 sm:pr-5">
+          <header className="flex h-(--header-h-compact) shrink-0 items-center justify-between gap-6 border-b border-line pl-6 pr-3 sm:pl-8 sm:pr-5">
             <div className="flex items-baseline gap-3">
               <h2 id={titleId} className="display-sm">
                 Your bag

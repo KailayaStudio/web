@@ -4,12 +4,12 @@ import { Suspense } from "react";
 import { BrowseBand } from "@/components/listing/browse-band";
 import { CategoryStory } from "@/components/listing/category-story";
 import { ListingBrowser } from "@/components/listing/listing-browser";
-import { getFacetGroups, toListing } from "@/components/listing/listing-data";
+import { CategoryChips } from "@/components/listing/category-chips";
+import { getCategoryChips, getFacetGroups, toListing } from "@/components/listing/listing-data";
 import { ListingHeader } from "@/components/listing/listing-header";
 import { ListingView } from "@/components/listing/listing-view";
-import { SiblingLinks } from "@/components/listing/sibling-links";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getCategories, getCategory, getProductsByCategory } from "@/lib/catalog";
+import { getAllProducts, getCategories, getCategory, getProductsByCategory } from "@/lib/catalog";
 import { buildMetadata, collectionPageJsonLd, itemListJsonLd } from "@/lib/seo";
 
 /** Every category is prerendered; an unknown one is a real 404. */
@@ -48,10 +48,6 @@ async function CategoryListing({ params }: Pick<PageProps<"/shop/[category]">, "
   const path = `/shop/${category.slug}`;
   const products = toListing(getProductsByCategory(category.slug));
   const groups = getFacetGroups({ withType: false });
-  const siblings = [
-    { name: "All pieces", href: "/shop" },
-    ...getCategories().map((entry) => ({ name: entry.name, href: `/shop/${entry.slug}` })),
-  ];
 
   return (
     <>
@@ -72,7 +68,7 @@ async function CategoryListing({ params }: Pick<PageProps<"/shop/[category]">, "
         description={category.summary}
         count={products.length}
       >
-        <SiblingLinks links={siblings} current={path} />
+        <CategoryChips chips={getCategoryChips(getAllProducts())} current={category.slug} />
       </ListingHeader>
 
       <Suspense fallback={<ListingView products={products} groups={groups} />}>

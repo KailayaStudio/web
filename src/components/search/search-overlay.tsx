@@ -236,7 +236,7 @@ function SearchPanel({
         )}
       >
         <div className="shell shrink-0">
-          <div className="flex h-(--header-h) items-center justify-between">
+          <div className="flex h-(--header-h-compact) items-center justify-between">
             <h2 id={titleId} className="eyebrow text-gold-600">
               Search
             </h2>

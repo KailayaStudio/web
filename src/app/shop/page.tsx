@@ -64,7 +64,7 @@ export default function ShopPage() {
         description={DESCRIPTION}
         count={products.length}
       >
-        <CategoryChips chips={getCategoryChips(all)} />
+        <CategoryChips chips={getCategoryChips(all)} current="all" />
       </ListingHeader>
 
       <Suspense fallback={<ListingView products={products} groups={groups} feature={feature} />}>

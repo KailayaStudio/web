@@ -188,7 +188,7 @@ function MobileNavView({
             isOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >
-          <div className="grid h-(--header-h) shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-line px-(--shell-pad)">
+          <div className="grid h-(--header-h-compact) shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-line px-(--shell-pad)">
             <button
               type="button"
               ref={closeRef}

@@ -45,7 +45,8 @@ export function getFacetGroups({ withType }: { withType: boolean }): FacetGroup[
 }
 
 export interface CategoryChipData {
-  slug: Category["slug"];
+  /** A product type, or "all" for the every-piece chip that leads the row. */
+  slug: Category["slug"] | "all";
   name: string;
   href: string;
   count: number;
@@ -56,9 +57,14 @@ export interface CategoryChipData {
   image?: ProductImage;
 }
 
-/** One entry per product type, in navigation order, each with a photograph from its own shelf. */
+/**
+ * The type selector shared by /shop and every /shop/[category] page: "All pieces" first, then
+ * one entry per product type in navigation order, each with a photograph from its own shelf.
+ * Pass the WHOLE catalog, so the counts are the same on every page.
+ */
 export function getCategoryChips(products: Product[]): CategoryChipData[] {
-  return getCategories().map((category) => {
+  const all: CategoryChipData = { slug: "all", name: "All pieces", href: "/shop", count: products.length };
+  return [all, ...getCategories().map((category) => {
     const shelf = products.filter((p) => p.category === category.slug);
     const lead = shelf.find((p) => p.featured) ?? shelf[0];
     return {
@@ -68,7 +74,7 @@ export function getCategoryChips(products: Product[]): CategoryChipData[] {
       count: shelf.length,
       image: lead ? (getProductImage(lead, "detail") ?? toSummary(lead).image) : undefined,
     };
-  });
+  })];
 }
 
 /** The pieces a collection banner shows worn: its first two in the featured order. */

@@ -79,8 +79,14 @@
   --font-sans: var(--font-sans);
 }
 
+/* The header has two states (see src/components/layout/header-scroll.tsx):
+   tall at the top of the page with the full stacked logo, compact once the page is scrolled,
+   with the wordmark. --header-h is ALWAYS the current height, so every sticky offset that reads
+   it follows the header. Overlays (bag, search, menu drawer) use the compact height. */
 :root {
-  --header-h: 4.5rem;
+  --header-h-tall: 5.5rem;
+  --header-h-compact: 4rem;
+  --header-h: var(--header-h-tall);
   --announce-h: 2.25rem;
   /* viewport-fit=cover (root layout): on a phone held sideways the gutter clears the notch. */
   --shell-pad: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
@@ -88,8 +94,13 @@
 
 @media (min-width: 64rem) {
   :root {
-    --header-h: 6.25rem;
+    --header-h-tall: 8.25rem;
+    --header-h-compact: 4.5rem;
   }
+}
+
+:root[data-header="compact"] {
+  --header-h: var(--header-h-compact);
 }
 
 /* ------------------------------------------------------------------ *
@@ -102,7 +113,8 @@
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    /* Any jump to an anchor leaves the page scrolled, i.e. with the compact header. */
+    scroll-padding-top: calc(var(--header-h-compact) + 1.5rem);
   }
 
   body {
@@ -540,6 +552,45 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ------------------------------------------------------------------ *
+ * Header: full logo at the top of the page, wordmark once scrolled
+ * ------------------------------------------------------------------ */
+
+.site-header {
+  /* The header keeps the tall height in the page flow at all times: when it shrinks, the
+     difference becomes a transparent margin, so nothing below it moves. */
+  height: var(--header-h);
+  margin-bottom: calc(var(--header-h-tall) - var(--header-h));
+  transition:
+    height 0.35s var(--ease-soft),
+    margin-bottom 0.35s var(--ease-soft);
+}
+
+.header-logo-full,
+.header-logo-compact {
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.35s var(--ease-soft);
+}
+
+.header-logo-compact {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+:root[data-header="compact"] .header-logo-full {
+  opacity: 0;
+  transform: scale(0.82);
+  pointer-events: none;
+}
+
+:root[data-header="compact"] .header-logo-compact {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 /* ------------------------------------------------------------------ *
