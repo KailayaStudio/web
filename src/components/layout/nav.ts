@@ -6,32 +6,27 @@
  * and handed down as plain objects.
  */
 
-import type { SymbolIconName } from "@/components/icons/symbols";
-
 export interface NavLink {
   label: string;
   href: string;
 }
 
-/** A link with a small mark set before it: a catalogue number or a symbol icon. */
-export interface MarkedNavLink extends NavLink {
-  /** Catalogue number, "01"–"06". */
-  number?: string;
-  /** Key of `symbolIcons` — the mark of a collection or an intention. */
-  icon?: SymbolIconName;
-}
-
+/** The three shop axes as plain text links — no marks, so the three columns read alike. */
 export interface ShopNav {
   categories: NavLink[];
-  intentions: MarkedNavLink[];
-  collections: MarkedNavLink[];
+  intentions: NavLink[];
+  collections: NavLink[];
+}
+
+/** The glossary for the Symbols menu: one group per tradition, each linking to its symbols. */
+export interface SymbolsNavGroup extends NavLink {
+  links: NavLink[];
 }
 
 export type SectionId = "shop" | "collections" | "symbols" | "journal" | "about";
 
-/** Top-level sections that are plain links (Shop and Collections open menus instead). */
+/** Top-level sections that are plain links (Shop, Collections and Symbols open menus instead). */
 export const sectionLinks: Array<NavLink & { id: SectionId }> = [
-  { id: "symbols", label: "Symbols", href: "/symbols" },
   { id: "journal", label: "Journal", href: "/journal" },
   { id: "about", label: "Our Story", href: "/about" },
 ];

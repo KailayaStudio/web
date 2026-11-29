@@ -6,7 +6,14 @@
  */
 
 import { coverImage } from "@/components/collection/collection-art";
-import { getCategory, getCollection, getProductImage, getProductsByCategory, getProductsByCollection } from "@/lib/catalog";
+import {
+  getArticles,
+  getCategory,
+  getCollection,
+  getProductImage,
+  getProductsByCategory,
+  getProductsByCollection,
+} from "@/lib/catalog";
 import { isPublicFile } from "@/lib/public-files";
 import type { CategorySlug, CollectionSlug, EditorialImage, Product } from "@/lib/types";
 
@@ -53,9 +60,18 @@ function categoryTile(slug: CategorySlug): MenuTile | null {
 
 const present = (tiles: Array<MenuTile | null>) => tiles.filter((tile): tile is MenuTile => tile !== null);
 
-export function getMenuTiles(): { shop: MenuTile[]; collections: MenuTile[] } {
+/** The newest journal stories about symbols, for the Symbols menu. */
+function journalTiles(limit: number): MenuTile[] {
+  return getArticles()
+    .filter((article) => isPublicFile(article.cover.src))
+    .slice(0, limit)
+    .map((article) => ({ href: `/journal/${article.slug}`, kicker: `Journal · ${article.topic}`, name: article.title, image: article.cover }));
+}
+
+export function getMenuTiles(): { shop: MenuTile[]; collections: MenuTile[]; symbols: MenuTile[] } {
   return {
     shop: present([collectionTile("tao"), categoryTile("gift-sets")]),
     collections: present([collectionTile("himalayan"), collectionTile("sacred-lotus")]),
+    symbols: journalTiles(2),
   };
 }

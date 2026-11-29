@@ -4,7 +4,7 @@ import { IconArrowRight } from "@/components/icons/ui";
 import { Picture } from "@/components/ui/picture";
 import { cx } from "@/lib/format";
 import type { Collection } from "@/lib/types";
-import type { MarkedNavLink, NavLink, ShopNav } from "./nav";
+import type { NavLink, ShopNav, SymbolsNavGroup } from "./nav";
 import type { MenuTile } from "./menu-tiles";
 
 /**
@@ -19,26 +19,6 @@ import type { MenuTile } from "./menu-tiles";
  * would be duplicated. Lists are named with `aria-label` instead.
  */
 
-/** The small mark before a link: a catalogue number, or the symbol of an intention. */
-function LinkMark({ link, size = "sm" }: { link: MarkedNavLink; size?: "sm" | "md" }) {
-  if (link.number) {
-    return (
-      <span aria-hidden="true" className="eyebrow-sm figures w-5 shrink-0 text-gold-600">
-        {link.number}
-      </span>
-    );
-  }
-  if (link.icon) {
-    return (
-      <SymbolIcon
-        name={link.icon}
-        className={cx("shrink-0 text-gold-600", size === "md" ? "size-6" : "size-[1.375rem]")}
-      />
-    );
-  }
-  return null;
-}
-
 function AllLink({ label, href, className }: NavLink & { className?: string }) {
   return (
     <Link href={href} className={cx("link-line", className)}>
@@ -50,12 +30,13 @@ function AllLink({ label, href, className }: NavLink & { className?: string }) {
 
 /** A photograph with its name under it, the way the store's category tiles are set. */
 function Tile({ tile }: { tile: MenuTile }) {
+  const landscape = tile.image.width > tile.image.height;
   return (
     <Link href={tile.href} className="group block">
       <Picture
         image={tile.image}
         alt=""
-        ratio="4/5"
+        ratio={landscape ? "3/2" : "4/5"}
         sizes="(min-width: 1472px) 216px, 15vw"
         imgClassName="transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.03]"
       />
@@ -81,7 +62,8 @@ function Tiles({ tiles, className }: { tiles: MenuTile[]; className?: string }) 
 
 /* ------------------------------ desktop: Shop ------------------------------ */
 
-function MenuColumn({ title, links, all }: { title: string; links: MarkedNavLink[]; all: NavLink }) {
+/** A column of plain text links under a small heading — every column in every menu is set alike. */
+function MenuColumn({ title, links, all }: { title: string; links: NavLink[]; all?: NavLink }) {
   return (
     <div>
       <p aria-hidden="true" className="eyebrow-sm text-ink-soft">
@@ -90,17 +72,13 @@ function MenuColumn({ title, links, all }: { title: string; links: MarkedNavLink
       <ul aria-label={title} className="mt-3">
         {links.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              className="group flex w-fit items-center gap-2.5 py-[0.3125rem] text-[0.9375rem] leading-snug"
-            >
-              <LinkMark link={link} />
+            <Link href={link.href} className="group flex w-fit items-center py-[0.3125rem] text-[0.9375rem] leading-snug">
               <span className="link-draw group-hover:bg-[length:100%_1px]">{link.label}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <AllLink {...all} className="mt-4" />
+      {all ? <AllLink {...all} className="mt-4" /> : null}
     </div>
   );
 }
@@ -121,9 +99,33 @@ export function ShopPanel({ nav, tiles }: { nav: ShopNav; tiles: MenuTile[] }) {
       <div className="col-span-3">
         <MenuColumn
           title="By collection"
-          links={nav.collections.map(({ label, href, number }) => ({ label, href, number }))}
+          links={nav.collections}
           all={{ label: "All collections", href: "/collections" }}
         />
+      </div>
+      <Tiles tiles={tiles} className="col-span-4" />
+    </div>
+  );
+}
+
+/* ----------------------------- desktop: Symbols ----------------------------- */
+
+/** The glossary by tradition — six short columns — beside two stories from the journal. */
+export function SymbolsPanel({ groups, tiles }: { groups: SymbolsNavGroup[]; tiles: MenuTile[] }) {
+  return (
+    <div className="shell grid grid-cols-12 gap-x-8 pt-8 pb-9">
+      <div className="col-span-8">
+        <div className="flex items-baseline justify-between gap-8">
+          <p aria-hidden="true" className="eyebrow-sm text-ink-soft">
+            A language of symbols
+          </p>
+          <AllLink label="The full glossary" href="/symbols" />
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-x-8 gap-y-7 border-t border-line pt-6">
+          {groups.map((group) => (
+            <MenuColumn key={group.href} title={group.label} links={group.links} />
+          ))}
+        </div>
       </div>
       <Tiles tiles={tiles} className="col-span-4" />
     </div>
@@ -171,14 +173,13 @@ export function CollectionsPanel({ collections, tiles }: { collections: Collecti
 /* ------------------------------ mobile drawer ------------------------------ */
 
 /** The links inside one accordion of the mobile drawer. */
-export function DrawerLinks({ links, all }: { links: MarkedNavLink[]; all: NavLink }) {
+export function DrawerLinks({ links, all }: { links: NavLink[]; all: NavLink }) {
   return (
     <>
       <ul className="pb-1">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="flex min-h-11 items-center gap-3 text-[0.9375rem] leading-snug">
-              <LinkMark link={link} size="md" />
+            <Link href={link.href} className="flex min-h-11 items-center text-[0.9375rem] leading-snug">
               {link.label}
             </Link>
           </li>

@@ -6,10 +6,10 @@ import { getCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { DesktopNav } from "./desktop-nav";
 import { HeaderScrollState } from "./header-scroll";
-import { CollectionsPanel, DrawerLinks, ShopPanel } from "./mega-panels";
+import { CollectionsPanel, DrawerLinks, ShopPanel, SymbolsPanel } from "./mega-panels";
 import { getMenuTiles } from "./menu-tiles";
 import { MobileNav, type MobileNavGroup } from "./mobile-nav";
-import { getShopNav } from "./shop-nav";
+import { getShopNav, getSymbolsNav } from "./shop-nav";
 
 const WORDMARK_SIZE = "h-[0.9375rem] w-auto min-[24rem]:h-[1.0625rem] xl:h-[1.1875rem]";
 
@@ -22,13 +22,15 @@ const WORDMARK_SIZE = "h-[0.9375rem] w-auto min-[24rem]:h-[1.0625rem] xl:h-[1.18
  */
 function HomeLink() {
   return (
-    <Link href="/" aria-label={`${site.name} — home`} className="grid place-items-center text-ink">
-      <Logo
-        variant="stacked"
-        decorative
-        className="header-logo-full col-start-1 row-start-1 h-[4.25rem] w-auto lg:h-[6rem]"
-      />
-      <Wordmark decorative className={`header-logo-compact col-start-1 row-start-1 ${WORDMARK_SIZE}`} />
+    <Link href="/" aria-label={`${site.name} — home`} className="relative flex h-11 items-center justify-center text-ink">
+      <Wordmark decorative className={`header-logo-compact ${WORDMARK_SIZE}`} />
+      {/* The full logo floats over the link's centre and takes no room in the row, so it can be
+          taller than the compact header without pushing the navigation off-centre. Lifted a
+          few pixels: the star's fine rays read lighter than the wordmark, so a mathematically
+          centred lockup looks low. */}
+      <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[calc(50%+3px)] lg:-translate-y-[calc(50%+5px)]">
+        <Logo variant="stacked" decorative className="header-logo-full block h-[4.25rem] w-auto lg:h-[6rem]" />
+      </span>
     </Link>
   );
 }
@@ -54,6 +56,7 @@ function CompactHomeLink() {
  */
 export function Header() {
   const nav = getShopNav();
+  const symbolsNav = getSymbolsNav();
   const collections = getCollections();
   const tiles = getMenuTiles();
 
@@ -73,8 +76,18 @@ export function Header() {
       title: "Shop by collection",
       content: (
         <DrawerLinks
-          links={nav.collections.map(({ label, href, number }) => ({ label, href, number }))}
+          links={nav.collections}
           all={{ label: "All collections", href: "/collections" }}
+        />
+      ),
+    },
+    {
+      id: "symbols",
+      title: "Symbols",
+      content: (
+        <DrawerLinks
+          links={symbolsNav.flatMap((group) => group.links)}
+          all={{ label: "The full glossary", href: "/symbols" }}
         />
       ),
     },
@@ -92,6 +105,7 @@ export function Header() {
             className="hidden xl:block"
             shopPanel={<ShopPanel nav={nav} tiles={tiles.shop} />}
             collectionsPanel={<CollectionsPanel collections={collections} tiles={tiles.collections} />}
+            symbolsPanel={<SymbolsPanel groups={symbolsNav} tiles={tiles.symbols} />}
           />
         </div>
 

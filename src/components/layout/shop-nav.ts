@@ -5,8 +5,9 @@
  */
 
 import { symbolIcons, type SymbolIconName } from "@/components/icons/symbols";
+import { getTraditionGroups } from "@/components/symbol/symbol-data";
 import { getCategories, getCollections, getIntentions } from "@/lib/catalog";
-import type { ShopNav } from "./nav";
+import type { ShopNav, SymbolsNavGroup } from "./nav";
 
 /** The catalog types an icon key as a plain string; an unknown key simply shows no mark. */
 export function toSymbolIconName(icon: string): SymbolIconName | undefined {
@@ -22,13 +23,19 @@ export function getShopNav(): ShopNav {
     intentions: getIntentions().map((intention) => ({
       label: intention.name,
       href: `/intentions/${intention.slug}`,
-      icon: toSymbolIconName(intention.icon),
     })),
     collections: getCollections().map((collection) => ({
       label: collection.name,
       href: `/collections/${collection.slug}`,
-      number: collection.number,
-      icon: toSymbolIconName(collection.icon),
     })),
   };
+}
+
+/** The glossary grouped by tradition, in the same order and with the same anchors as /symbols. */
+export function getSymbolsNav(): SymbolsNavGroup[] {
+  return getTraditionGroups().map((group) => ({
+    label: group.name,
+    href: `/symbols#${group.anchor}`,
+    links: group.symbols.map((symbol) => ({ label: symbol.name, href: `/symbols/${symbol.slug}` })),
+  }));
 }

@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { IconChevronDown } from "@/components/icons/ui";
 import { cx } from "@/lib/format";
 import { sectionForPath, sectionLinks } from "./nav";
 
-type MenuId = "shop" | "collections";
+type MenuId = "shop" | "collections" | "symbols";
 
 interface DesktopNavProps {
-  /** Server-rendered contents of the two panels. */
+  /** Server-rendered contents of the three panels. */
   shopPanel: ReactNode;
   collectionsPanel: ReactNode;
+  symbolsPanel: ReactNode;
   className?: string;
 }
 
@@ -25,6 +27,7 @@ const CLOSE_DELAY = 260;
 const menus: Array<{ id: MenuId; label: string }> = [
   { id: "shop", label: "Shop" },
   { id: "collections", label: "Collections" },
+  { id: "symbols", label: "Symbols" },
 ];
 
 // The hit area is the full height of the header; the underline and the focus ring sit on the label.
@@ -59,6 +62,7 @@ function DesktopNavWithPathname(props: DesktopNavProps) {
 function DesktopNavView({
   shopPanel,
   collectionsPanel,
+  symbolsPanel,
   className,
   pathname,
   idSuffix = "",
@@ -73,7 +77,7 @@ function DesktopNavView({
 
   const timers = useRef<{ show?: number; hide?: number }>({});
   const navRef = useRef<HTMLElement>(null);
-  const triggerRefs = useRef<Record<MenuId, HTMLButtonElement | null>>({ shop: null, collections: null });
+  const triggerRefs = useRef<Record<MenuId, HTMLButtonElement | null>>({ shop: null, collections: null, symbols: null });
 
   const clearTimers = useCallback(() => {
     window.clearTimeout(timers.current.show);
@@ -129,7 +133,7 @@ function DesktopNavView({
     };
   }, [open, hide]);
 
-  const panels: Record<MenuId, ReactNode> = { shop: shopPanel, collections: collectionsPanel };
+  const panels: Record<MenuId, ReactNode> = { shop: shopPanel, collections: collectionsPanel, symbols: symbolsPanel };
 
   return (
     <nav ref={navRef} aria-label="Primary" className={cx("h-full", className)}>
@@ -175,6 +179,13 @@ function DesktopNavView({
                 <span className={labelClass} data-active={isOpen || section === id}>
                   {label}
                 </span>
+                {/* Only the items that open a menu carry the chevron; it turns over while open. */}
+                <IconChevronDown
+                  className={cx(
+                    "ml-1 size-3.5 shrink-0 transition-transform duration-300 ease-soft",
+                    isOpen && "rotate-180",
+                  )}
+                />
               </button>
 
               <div
